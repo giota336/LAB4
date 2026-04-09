@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Facts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100 flex items-center justify-center p-4">
+
+  <div class="w-full max-w-xl">
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <h1 class="text-3xl font-bold text-indigo-700 mb-2 text-center">🧠 Random Facts</h1>
+      <p class="text-center text-gray-500 mb-6 text-sm">Введіть кількість фактів і натисніть кнопку</p>
+
+      <div class="flex gap-3 mb-6">
+        <input
+          id="countInput"
+          type="number"
+          min="1"
+          max="20"
+          value="3"
+          class="flex-1 border border-gray-300 rounded-xl px-4 py-2 text-lg focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
+          placeholder="Кількість фактів"
+        />
+        <button
+          id="fetchBtn"
+          class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold px-6 py-2 rounded-xl transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Отримати факти
+        </button>
+      </div>
+
+      <!-- Status / error message -->
+      <div id="statusMsg" class="hidden mb-4 text-center text-sm font-medium rounded-lg px-4 py-2"></div>
+
+      <!-- Loading indicator -->
+      <div id="loader" class="hidden flex justify-center mb-4">
+        <svg class="animate-spin h-8 w-8 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+        </svg>
+      </div>
+
+      <!-- Facts list -->
+      <div id="factsList" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
